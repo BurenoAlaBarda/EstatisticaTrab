@@ -5,10 +5,10 @@ from scipy import stats
 
 # ================= CONFIGURAÇÕES (AJUSTE APÓS VER A EDA) =================
 ARQUIVO_CSV = "ndt_tests_corrigido.csv"
-COL_GRUPO = "client"   # "client" ou "server" (use o mesmo na Parte 1 e Parte 2)
-GRUPO_A = "client01"   # troque após olhar eda_clientes.csv / eda_servidores.csv
+COL_GRUPO = "client"   # "client"
+GRUPO_A = "client01"
 GRUPO_B = "client13"
-NT = 1000              # número fixo de pacotes por teste (sugestão do enunciado)
+NT = 1000              # número fixo de pacotes por teste
 ALFA = 0.05            # nível de significância dos testes LRT
 # =========================================================================
 
@@ -83,9 +83,9 @@ plt.tight_layout()
 plt.savefig("eda_scatter.png", dpi=150)
 plt.close(fig)
 
-# 2. MLE + DIAGNÓSTICOS GRÁFICOS + INFERÊNCIA BAYESIANA (TREINO 70% / TESTE 30%)
+# 2. MLE + DIAGNÓSTICOS GRÁFICOS + INFERÊNCIA BAYESIANA
 div_perda = 100.0 if eh_pct else 1.0
-print("\n=== MODELAGEM: MLE E BAYES (70% TREINO / 30% TESTE) ===")
+print("\n=== MODELAGEM: MLE E BAYES ===")
 
 for nome, d in [(GRUPO_A, dA), (GRUPO_B, dB)]:
     tr = d.sample(frac=0.7, random_state=42)
@@ -167,7 +167,7 @@ for nome, d in [(GRUPO_A, dA), (GRUPO_B, dB)]:
     plt.savefig(f"diagnosticos_{nome}.png", dpi=150)
     plt.close(fig)
 
-# 3. PARTE 2: TESTES DE RAZÃO DE VEROSSIMILHANÇA (LRT)
+# 3. Pt 2: TESTES DE RAZÃO DE VEROSSIMILHANÇA (LRT)
 crit = stats.chi2.ppf(1 - ALFA, df=1)
 print(f"\n=== PARTE 2: TESTES LRT ({GRUPO_A} vs {GRUPO_B}, alfa={ALFA}, crit={crit:.4f}) ===")
 
